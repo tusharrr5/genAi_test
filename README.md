@@ -41,12 +41,12 @@ cp .env.example .env
 Ingest the PDF manual (only needs to be run once; subsequent queries reuse `./chroma_db`):
 
 ```bash
-python3 ingest.py --pdf /Users/tusharbhojwani/Downloads/aerovantage_x9_drone_manual_50p.pdf
+python3 ingest.py --pdf /path/to/aerovantage_x9_drone_manual_50p.pdf
 ```
 
 Expected output:
 ```text
-Ingestion complete: 50 pages -> 100 chunks stored in 'aerovantage_x9_manual' (100 total records) at /Users/tusharbhojwani/Desktop/GenAi_test14Dec/chroma_db.
+Ingestion complete: 50 pages -> 100 chunks stored in 'aerovantage_x9_manual' (100 total records) at ./chroma_db.
 ```
 
 ## Querying & CLI
@@ -75,16 +75,13 @@ result = answer("What is the maximum sustained wind speed at which the X9 is cer
 |---|---|---|---|---|
 | Q1 | What does the diagnostic LED pattern of three rapid red flashes followed by two solid amber flashes indicate on the X9 flight controller? | Primary IMU Magnetometer Calibration Fault and Compass Interference Lockout (`ERR_IMU_MAG_07`), page 12. | It indicates a Primary IMU Magnetometer Calibration Fault and Compass Interference Lockout (Error Code ERR_IMU_MAG_07). | `[12]` |
 | Q2 | Can the AeroVantage X9 be used for underwater sonar mapping at a depth of 50 metres? | `[not found]`, no sources. | `[not found]` | `[]` |
-| Q3 | At what minimum per-cell voltage, in volts, does the X9 trigger a forced emergency Return-to-Home (RTH) landing? | 3.45 volts per cell, page 29. (Separate critical auto-land threshold is 3.30 V.) | The AeroVantage X9 triggers a forced emergency Return-to-Home (RTH) automatically when any cell drops to a minimum threshold of 3.45 Volts per cell. | `[29]` |
+| Q3 | At what minimum per-cell voltage, in volts, does the X9 trigger a forced emergency Return-to-Home (RTH) landing? | 3.45 volts per cell, page 29. (Separate critical auto-land threshold is 3.30 V.) | The X9 triggers a Stage 2 Forced Emergency Return-to-Home (RTH) automatically when any cell drops to a minimum threshold of 3.45 Volts per cell. | `[29]` |
 | Q4 | What is the maximum sustained wind speed at which the X9 is certified to operate safely? | 38 knots sustained, equivalent to 70 km/h or 19.5 m/s, page 44. | The AeroVantage X9 is certified for safe industrial flight operations in maximum sustained wind speeds of 38 knots (equivalent to 70 km/h or 19.5 m/s). | `[44]` |
 | Q5 | Who is the current Chief Executive Officer of DJI Innovations? | `[not found]`, no sources. | `[not found]` | `[]` |
 
 ## Execution Output
 
-> **Note on screenshot capture:** Interactive GUI screenshot capture is unavailable in this headless CLI session. To capture a terminal screenshot on macOS/desktop, run the command below and take a screenshot of the terminal window:
-> ```bash
-> python3 cli.py --eval
-> ```
+![Terminal output for all five assessment questions](docs/execution-output.png)
 
 Actual captured output from `python3 cli.py --eval`:
 
@@ -101,7 +98,7 @@ Sources:  []
 
 === Q3 ===
 Question: At what minimum per-cell voltage, in volts, does the X9 trigger a forced emergency Return-to-Home (RTH) landing?
-Answer:   The AeroVantage X9 triggers a forced emergency Return-to-Home (RTH) automatically when any cell drops to a minimum threshold of 3.45 Volts per cell.
+Answer:   The X9 triggers a Stage 2 Forced Emergency Return-to-Home (RTH) automatically when any cell drops to a minimum threshold of 3.45 Volts per cell.
 Sources:  [29]
 
 === Q4 ===
